@@ -1,0 +1,331 @@
+﻿<Window x:Class="MiracleShoe.Desktop.Windows.ProductEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MiracleShoe.Desktop.Windows"
+        mc:Ignorable="d"
+        Title="Чудо Обувь — Добавление товара"
+        Height="760"
+        Width="1100"
+        MinHeight="640"
+        MinWidth="900"
+        WindowStartupLocation="CenterOwner"
+        Background="#FFFFFF"
+        FontFamily="Calibri"
+        FontSize="14"
+        Icon="/Resources/Чудо Обувь.ico">
+
+    <Window.Resources>
+        <Style x:Key="AccentButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#70B2AF"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="16,8"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontFamily" Value="Calibri"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="6"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Opacity" Value="0.85"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Opacity" Value="0.7"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="border" Property="Opacity" Value="0.5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SecondaryButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#FFFFFF"/>
+            <Setter Property="Foreground" Value="#2E5C5A"/>
+            <Setter Property="BorderBrush" Value="#70B2AF"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="16,8"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontFamily" Value="Calibri"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="6"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#E8F7F1"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#D2F6E7"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="border" Property="Opacity" Value="0.5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#D2F6E7" Padding="16,10">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Image Source="/Resources/Чудо Обувь.ico"
+                       Width="36" Height="36"
+                       Margin="0,0,12,0"
+                       RenderOptions.BitmapScalingMode="HighQuality"/>
+                <TextBlock x:Name="HeaderTitleTextBlock"
+                           Text="Добавление товара"
+                           FontSize="20"
+                           FontWeight="Bold"
+                           Foreground="#2E5C5A"
+                           VerticalAlignment="Center"/>
+            </StackPanel>
+        </Border>
+
+        <Grid Grid.Row="1" Margin="16,12,16,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="1.2*"/>
+            </Grid.ColumnDefinitions>
+
+            <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <Border Background="#D2F6E7" CornerRadius="6" Padding="12">
+                        <StackPanel HorizontalAlignment="Center">
+                            <Border Background="#FFFFFF"
+                                    BorderBrush="#70B2AF"
+                                    BorderThickness="1"
+                                    CornerRadius="6"
+                                    Width="180"
+                                    Height="180"
+                                    HorizontalAlignment="Center">
+                                <Image x:Name="PreviewImage"
+                                       Width="160"
+                                       Height="160"
+                                       Stretch="Uniform"
+                                       RenderOptions.BitmapScalingMode="HighQuality"/>
+                            </Border>
+                            <Button x:Name="ChoosePhotoButton"
+                                    Content="Выбрать фото..."
+                                    Style="{StaticResource AccentButtonStyle}"
+                                    Margin="0,10,0,0"
+                                    Click="ChoosePhotoButton_Click"/>
+                            <TextBlock x:Name="PhotoFileNameTextBlock"
+                                       Text="Файл не выбран"
+                                       FontSize="12"
+                                       Foreground="#7A9A98"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,6,0,0"
+                                       TextTrimming="CharacterEllipsis"/>
+                        </StackPanel>
+                    </Border>
+
+                    <StackPanel x:Name="IdPanel" Margin="0,12,0,0" Visibility="Collapsed">
+                        <TextBlock Text="Идентификатор:" Foreground="#2E5C5A"/>
+                        <TextBox x:Name="IdTextBox"
+                                 Height="32"
+                                 VerticalContentAlignment="Center"
+                                 Padding="6,0"
+                                 IsReadOnly="True"
+                                 Background="#F2F2F2"
+                                 BorderBrush="#D2F6E7"
+                                 Margin="0,4,0,0"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="0,12,0,0">
+                        <TextBlock Text="Наименование *" Foreground="#2E5C5A"/>
+                        <TextBox x:Name="NameTextBox"
+                                 Height="32"
+                                 VerticalContentAlignment="Center"
+                                 Padding="6,0"
+                                 BorderBrush="#70B2AF"
+                                 BorderThickness="1"
+                                 Margin="0,4,0,0"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="0,12,0,0">
+                        <TextBlock Text="Категория *" Foreground="#2E5C5A"/>
+                        <ComboBox x:Name="CategoryComboBox"
+                                  Height="32"
+                                  VerticalContentAlignment="Center"
+                                  DisplayMemberPath="Name"
+                                  SelectedValuePath="Id"
+                                  Margin="0,4,0,0"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="0,12,0,0">
+                        <TextBlock Text="Производитель *" Foreground="#2E5C5A"/>
+                        <ComboBox x:Name="ProdactionComboBox"
+                                  Height="32"
+                                  VerticalContentAlignment="Center"
+                                  DisplayMemberPath="Name"
+                                  SelectedValuePath="Id"
+                                  Margin="0,4,0,0"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="0,12,0,0">
+                        <TextBlock Text="Цена, ₽ *" Foreground="#2E5C5A"/>
+                        <TextBox x:Name="PriceTextBox"
+                                 Height="32"
+                                 VerticalContentAlignment="Center"
+                                 Padding="6,0"
+                                 BorderBrush="#70B2AF"
+                                 BorderThickness="1"
+                                 Margin="0,4,0,0"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="0,12,0,0">
+                        <TextBlock Text="Описание" Foreground="#2E5C5A"/>
+                        <TextBox x:Name="DescriptionTextBox"
+                                 Height="100"
+                                 AcceptsReturn="True"
+                                 TextWrapping="Wrap"
+                                 VerticalScrollBarVisibility="Auto"
+                                 Padding="6,4"
+                                 BorderBrush="#70B2AF"
+                                 BorderThickness="1"
+                                 Margin="0,4,0,0"/>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+
+            <Grid Grid.Column="2">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <Border Grid.Row="0"
+                        Background="#D2F6E7"
+                        CornerRadius="6"
+                        Padding="12"
+                        Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="Состав товара"
+                                   FontSize="16"
+                                   FontWeight="Bold"
+                                   Foreground="#2E5C5A"
+                                   Margin="0,0,0,8"/>
+                        <ScrollViewer MaxHeight="180" VerticalScrollBarVisibility="Auto">
+                            <ItemsControl x:Name="CompositionsItemsControl">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <CheckBox Content="{Binding Name}"
+                                                  IsChecked="{Binding IsSelected, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                  Margin="0,3"
+                                                  Foreground="#2E5C5A"/>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Row="1"
+                        BorderBrush="#D2F6E7"
+                        BorderThickness="1"
+                        CornerRadius="6"
+                        Background="#FFFFFF"
+                        Padding="0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <Border Grid.Row="0" Background="#D2F6E7" Padding="12,8" CornerRadius="6,6,0,0">
+                            <TextBlock Text="Размерный ряд и остатки на складе"
+                                       FontSize="16"
+                                       FontWeight="Bold"
+                                       Foreground="#2E5C5A"/>
+                        </Border>
+
+                        <DataGrid x:Name="SizesDataGrid"
+                                  Grid.Row="1"
+                                  AutoGenerateColumns="False"
+                                  CanUserAddRows="False"
+                                  CanUserDeleteRows="False"
+                                  CanUserReorderColumns="False"
+                                  SelectionMode="Single"
+                                  SelectionUnit="FullRow"
+                                  HeadersVisibility="Column"
+                                  GridLinesVisibility="Horizontal"
+                                  HorizontalGridLinesBrush="#D2F6E7"
+                                  BorderThickness="0"
+                                  RowHeight="34"
+                                  FontFamily="Calibri"
+                                  FontSize="14"
+                                  Background="#FFFFFF"
+                                  RowBackground="#FFFFFF"
+                                  AlternatingRowBackground="#F7FDFB">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Размер"
+                                                    Binding="{Binding SizeValue}"
+                                                    Width="120"
+                                                    IsReadOnly="True"/>
+                                <DataGridTemplateColumn Header="Количество на складе" Width="*">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBox Text="{Binding Quantity, UpdateSourceTrigger=PropertyChanged}"
+                                                     VerticalContentAlignment="Center"
+                                                     HorizontalContentAlignment="Center"
+                                                     BorderBrush="#70B2AF"
+                                                     BorderThickness="1"
+                                                     Margin="4,2"
+                                                     TextChanged="QuantityCellTextBox_TextChanged"
+                                                     LostFocus="QuantityCellTextBox_LostFocus"/>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+
+        <Border Grid.Row="2" Background="#D2F6E7" Padding="16,12" Margin="0,12,0,0">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="CancelButton"
+                        Content="Отмена"
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        Margin="0,0,10,0"
+                        Click="CancelButton_Click"/>
+                <Button x:Name="SaveButton"
+                        Content="Сохранить"
+                        Style="{StaticResource AccentButtonStyle}"
+                        Click="SaveButton_Click"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

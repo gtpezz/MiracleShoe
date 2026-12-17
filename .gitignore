@@ -1,0 +1,30 @@
+## Папки сборки и промежуточные файлы .NET
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+## Служебные файлы Visual Studio и Rider
+.vs/
+.idea/
+*.user
+*.userosscache
+*.sln.docstates
+*.suo
+
+## Временные и системные файлы Windows / macOS
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+## Результаты тестов и профилирования
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+*.VisualState.xml
+TestResult.xml
+
+## Локальные настройки и секреты пользователя
+appsettings.Development.json
+*.userprefs

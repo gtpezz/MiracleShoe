@@ -1,0 +1,194 @@
+﻿<Window x:Class="MiracleShoe.Desktop.Windows.ProductDetailsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MiracleShoe.Desktop.Windows"
+        mc:Ignorable="d"
+        Title="Чудо Обувь — Просмотр товара"
+        Height="620"
+        Width="900"
+        MinHeight="540"
+        MinWidth="800"
+        WindowStartupLocation="CenterOwner"
+        Background="#FFFFFF"
+        FontFamily="Calibri"
+        FontSize="14"
+        Icon="/Resources/Чудо Обувь.ico">
+
+    <Window.Resources>
+        <Style x:Key="AccentButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#70B2AF"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="16,8"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontFamily" Value="Calibri"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="6"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Opacity" Value="0.85"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Opacity" Value="0.7"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="border" Property="Opacity" Value="0.5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#D2F6E7" Padding="16,10">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Image Source="/Resources/Чудо Обувь.ico"
+                       Width="36" Height="36"
+                       Margin="0,0,12,0"
+                       RenderOptions.BitmapScalingMode="HighQuality"/>
+                <TextBlock Text="Просмотр товара"
+                           FontSize="20"
+                           FontWeight="Bold"
+                           Foreground="#2E5C5A"
+                           VerticalAlignment="Center"/>
+            </StackPanel>
+        </Border>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="16,12,16,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="16"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0"
+                        Background="#D2F6E7"
+                        CornerRadius="6"
+                        Padding="12"
+                        VerticalAlignment="Top">
+                    <Image x:Name="ProductImage"
+                           Width="220"
+                           Height="220"
+                           Stretch="Uniform"
+                           RenderOptions.BitmapScalingMode="HighQuality"/>
+                </Border>
+
+                <StackPanel Grid.Column="2" VerticalAlignment="Top">
+                    <TextBlock x:Name="TitleTextBlock"
+                               FontSize="20"
+                               FontWeight="Bold"
+                               Foreground="#2E5C5A"
+                               TextWrapping="Wrap"/>
+                    <TextBlock x:Name="CategoryTextBlock"
+                               FontSize="14"
+                               Foreground="#7A9A98"
+                               Margin="0,4,0,0"/>
+
+                    <TextBlock x:Name="PriceTextBlock"
+                               FontSize="22"
+                               FontWeight="Bold"
+                               Foreground="#2E5C5A"
+                               Margin="0,10,0,0"/>
+                    <TextBlock x:Name="OldPriceTextBlock"
+                               FontSize="14"
+                               Foreground="#9A9A9A"
+                               TextDecorations="Strikethrough"
+                               Margin="0,2,0,0"
+                               Visibility="Collapsed"/>
+
+                    <TextBlock x:Name="StockStatusTextBlock"
+                               FontSize="14"
+                               FontWeight="SemiBold"
+                               Foreground="#2E5C5A"
+                               Margin="0,10,0,0"/>
+
+                    <TextBlock x:Name="CompositionTextBlock"
+                               FontSize="14"
+                               Foreground="#4A4A4A"
+                               TextWrapping="Wrap"
+                               Margin="0,10,0,0"/>
+
+                    <TextBlock x:Name="DescriptionTextBlock"
+                               FontSize="14"
+                               Foreground="#4A4A4A"
+                               TextWrapping="Wrap"
+                               Margin="0,10,0,0"/>
+
+                    <TextBlock x:Name="SizesTextBlock"
+                               FontSize="14"
+                               Foreground="#4A4A4A"
+                               TextWrapping="Wrap"
+                               Margin="0,10,0,0"/>
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+
+        <Border Grid.Row="2" Background="#D2F6E7" Padding="16,12" Margin="0,12,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0"
+                           Text="Размер:"
+                           VerticalAlignment="Center"
+                           Foreground="#2E5C5A"/>
+
+                <ComboBox x:Name="SizeComboBox"
+                          Grid.Column="1"
+                          Width="140"
+                          Height="34"
+                          VerticalContentAlignment="Center"
+                          DisplayMemberPath="DisplayText"
+                          Margin="8,0,16,0"/>
+
+                <TextBlock Grid.Column="2"
+                           Text="Количество:"
+                           VerticalAlignment="Center"
+                           Foreground="#2E5C5A"/>
+
+                <TextBox x:Name="QuantityTextBox"
+                         Grid.Column="3"
+                         Width="70"
+                         Height="34"
+                         VerticalContentAlignment="Center"
+                         HorizontalContentAlignment="Center"
+                         Padding="6,0"
+                         Text="1"
+                         BorderBrush="#70B2AF"
+                         BorderThickness="1"
+                         Margin="8,0,16,0"/>
+
+                <Button x:Name="AddToCartButton"
+                        Grid.Column="4"
+                        Content="Добавить в заказ"
+                        Style="{StaticResource AccentButtonStyle}"
+                        Click="AddToCartButton_Click"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
